@@ -1,0 +1,16 @@
+CREATE PROCEDURE sp_GetNearIdenticalStockcodes
+    @SearchTerm NVARCHAR(100) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Example basic SELECT (replace with your actual table/columns later)
+    SELECT 
+        StockCode,
+        StockDescription,
+        Category,
+        Brand
+    FROM dbo.tblProducts
+    WHERE (@SearchTerm IS NULL OR StockCode LIKE '%' + @SearchTerm + '%');
+END;
+GO
